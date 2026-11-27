@@ -36,11 +36,8 @@ host to RubyGems.org and declares MFA required. The release workflow waits for
 compatibility, coverage, style, mutation, and packaging checks, then audits its
 own dependency resolution before requesting publication credentials.
 
-Two Puma advisories remain excluded in the development bundle because
-`solidus_dev_support` 2.12 requires Puma below 7. The affected PROXY protocol is
-not enabled by the test server. [SECURITY.md](../SECURITY.md) records the exact
-exceptions and removal conditions. They do not apply to a store's production
-dependency audit.
+Browser tests use Puma 8.1.2 or later in the 8.x series. Bundler Audit checks
+the development bundle without advisory exclusions.
 
 ## Reporting
 

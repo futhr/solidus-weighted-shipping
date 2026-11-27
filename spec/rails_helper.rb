@@ -14,7 +14,14 @@ require dummy_environment
 
 ActiveRecord::Migration.maintain_test_schema!
 
-require "solidus_dev_support/rspec/feature_helper"
+require "rspec/rails"
+require "database_cleaner/active_record"
+require "factory_bot"
+require "ffaker"
+require "spree/testing_support/authorization_helpers"
+require "spree/testing_support/factory_bot"
+require "spree/testing_support/preferences"
+require "spree/testing_support/url_helpers"
 
 Dir[File.expand_path("support/**/*.rb", __dir__)].sort.each { |file| require file }
 
@@ -24,9 +31,22 @@ Rails.application.routes.append do
 end
 Rails.application.reload_routes!
 
-SolidusDevSupport::TestingSupport::Factories.load_for(SolidusWeightedShipping::Engine)
+Spree::TestingSupport::FactoryBot.add_paths_and_load!
 
 RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.use_transactional_fixtures = false
+  config.include FactoryBot::Syntax::Methods
+  config.include Spree::TestingSupport::Preferences
+  config.include Spree::TestingSupport::UrlHelpers
+  config.include ActiveJob::TestHelper
+
+  cleaner = DatabaseCleaner[:active_record]
+  config.before(:suite) { cleaner.clean_with(:truncation) }
+  config.around do |example|
+    cleaner.strategy = example.metadata[:js] ? :truncation : :transaction
+    cleaner.cleaning { example.run }
+  end
+  config.before { ActiveJob::Base.queue_adapter = :test }
+  config.after(:suite) { Rails.autoloaders.main.eager_load }
 end

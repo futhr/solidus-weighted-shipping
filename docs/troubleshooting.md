@@ -69,7 +69,5 @@ under `tmp/screenshots`; server output remains under the disposable dummy app.
 
 ## Bundler Audit reports Puma
 
-Only CVE-2026-47736 and CVE-2026-47737 are temporarily scoped out for the
-development-only Puma constrained by `solidus_dev_support`. Any other advisory
-is a failure. Recheck the upstream constraint before every release and remove
-the exceptions once Puma 7.2.1+ or 8.0.2+ can resolve.
+Run `bundle update puma`, then `bundle exec bundle-audit check --update`.
+The development bundle requires Puma 8.1.2 or later in the 8.x series.

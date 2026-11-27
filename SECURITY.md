@@ -19,18 +19,8 @@ data, credentials, or secrets.
 ## Dependency auditing
 
 CI and the weekly security workflow update the Ruby advisory database and fail
-on vulnerable dependencies except for the scoped exceptions below. Dependency
-updates are reviewed manually; this repository has no Dependabot configuration.
+on vulnerable dependencies. Dependency updates are reviewed manually; this
+repository has no Dependabot configuration.
 
-Two narrowly scoped, temporary audit exceptions are currently recorded for
-`CVE-2026-47736` and `CVE-2026-47737`. Both affect Puma's PROXY protocol v1
-parser. Puma is present only through `solidus_dev_support` for the generated
-test server, that server does not enable PROXY protocol, and Puma is excluded
-from the published gem's runtime dependency graph. `solidus_dev_support` 2.12
-constrains Puma below 7, while patched versions begin at 7.2.1 and 8.0.2. The
-exceptions must be removed as soon as upstream permits a patched Puma. They do
-not authorize ignoring any other advisory.
-
-Rechecked on 6 September 2026 against the Ruby advisory database and the
-published `solidus_dev_support` gem. These exceptions are for development and
-testing only; applications must audit their own production bundles.
+The browser tests use Puma 8.1.2 or later in the 8.x series. Puma is a development
+and test dependency. Applications audit their own production bundles.

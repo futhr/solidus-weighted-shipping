@@ -53,7 +53,7 @@ fields do not establish RubyGems ownership or configure a Trusted Publisher.
    tag restrictions. Verify branch protection and immutable release-tag rules.
    Repository visibility is a manual, user-only setting and must not be changed
    by an automated preparation or release task.
-4. Review the two development-only Puma exceptions in [SECURITY.md](../SECURITY.md).
+4. Run the dependency audit against the publishing bundle.
 5. Choose the stable version, change `SolidusWeightedShipping::VERSION`,
    move the unreleased changelog entries into a dated version heading, and
    update the README badge and installation instructions.

@@ -23,12 +23,21 @@ gem "csv" if Gem.ruby_version >= Gem::Version.new("3.4")
 gemspec
 
 group :development, :test do
-  gem "solidus_dev_support", "~> 2.12"
   gem "bundler-audit", "~> 0.9"
+  gem "capybara", "~> 3.29"
+  gem "capybara-screenshot", "~> 1.0"
+  gem "database_cleaner-active_record", "~> 2.0"
+  gem "factory_bot_rails", "~> 6.0"
+  gem "ffaker", "~> 2.13"
+  gem "puma", "~> 8.1", ">= 8.1.2"
   gem "faraday-retry", "~> 2.4"
   gem "mutant-rspec", "~> 0.17.0"
   gem "rantly", "~> 3.0"
   gem "rspec", "~> 3.13"
+  gem "rspec-rails", ">= 5.0", "< 7.0"
+  gem "rspec_junit_formatter", "~> 0.6"
+  gem "selenium-webdriver", "~> 4.11"
+  gem "simplecov", "~> 0.22"
   gem "simplecov-lcov", "~> 0.9"
   gem "standard", "~> 1.57"
 end

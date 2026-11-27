@@ -1,6 +1,14 @@
+require:
+  - standard
+
 inherit_gem:
-  solidus_dev_support: lib/solidus_dev_support/rubocop/config.yml
+  standard: config/base.yml
 
 AllCops:
   SuggestExtensions: false
   TargetRubyVersion: 3.3
+  Exclude:
+    - spec/dummy/**/*
+    - sandbox/**/*
+    - vendor/**/*
+    - bin/*
