@@ -39,8 +39,8 @@ Release candidate: `4.0.0.pre`.
 - Rename the gem to `solidus_weighted_shipping` and the calculator to
   `Spree::Calculator::Shipping::WeightedShipping`. Existing stores must run
   the preference/STI migration before starting application processes.
-- Require Ruby 3.3+ and Solidus 4.6.2, 4.7, or 4.8. Test maintained Rails 7.2, 8.0,
-  and 8.1 combinations; retire Ruby 3.2 and Rails 7.0.
+- Require Ruby 3.3+ and Solidus 4.6.2, 4.7, or 4.8. Test patched Rails 8.0
+  and 8.1 combinations. Retire Ruby 3.2 and Rails 7.x from the test matrix.
 - Calculate weight, item eligibility, and handling from the quoted package.
   Free shipping continues to use the whole order's merchandise total.
 - Replace separate weight and price lists with a validated
@@ -78,7 +78,8 @@ Release candidate: `4.0.0.pre`.
 
 ### Changed
 
-- Use Solidus 4.8 and patched Rails 8.1.4 by default, update the Standard and Mutant tool requirements, and refresh pinned CI actions. Retain the existing compatibility rows and add Solidus 4.8.
+- Use Solidus 4.8 and Rails 8.1.4.1 or later in the 8.1 series by default.
+  Update the Standard and Mutant tool requirements and refresh pinned CI actions.
 - Wait for the admin validation flash after a rejected form submission in the browser suite.
 
 - Use binary search for weight bands and reject excessive bands before
@@ -91,12 +92,9 @@ Release candidate: `4.0.0.pre`.
 ### Security
 
 - Require patched Rails versions in the development matrix and audit every
-  supported dependency resolution.
+  supported dependency resolution without advisory exclusions.
 - Pin workflow actions to commit SHAs, require MFA in gem metadata, and restrict
   the push host to RubyGems.org.
-- Retain two documented development-only Puma exceptions while
-  `solidus_dev_support` requires Puma below 7. Production stores must audit
-  their own bundles.
 
 ### Removed
 

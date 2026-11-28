@@ -12,7 +12,9 @@ end
 rails_version = ENV.fetch("RAILS_VERSION", "8.1")
 rails_gem_version = Gem::Version.new(rails_version)
 rails_minor = rails_gem_version.segments.first(2).join(".")
-rails_minimum = {"7.2" => "7.2.4", "8.0" => "8.0.5.1", "8.1" => "8.1.4"}.fetch(rails_minor, "#{rails_minor}.0")
+rails_minimum = {"8.0" => "8.0.5.2", "8.1" => "8.1.4.1"}.fetch(rails_minor) do
+  raise ArgumentError, "RAILS_VERSION must select Rails 8.0 or 8.1"
+end
 gem "rails", "~> #{rails_minor}.0", ">= #{rails_minimum}"
 # Active Support 8.0 passes quirks_mode, which JSON 3 rejects.
 gem "json", "< 3" if rails_minor == "8.0"

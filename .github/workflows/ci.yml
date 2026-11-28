@@ -27,13 +27,13 @@ jobs:
         include:
           - ruby: "3.3"
             solidus: "4.6"
-            rails: "7.2"
+            rails: "8.0"
           - ruby: "3.4"
             solidus: "4.6"
-            rails: "7.2"
+            rails: "8.0"
           - ruby: "3.4"
             solidus: "4.7"
-            rails: "7.2"
+            rails: "8.1"
           - ruby: "3.4"
             solidus: "4.7"
             rails: "8.0"
@@ -102,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOLIDUS_VERSION: "4.8"
-      RAILS_VERSION: "7.2"
+      RAILS_VERSION: "8.1"
       MUTANT_JOBS: "2"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -110,7 +110,7 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-          cache-version: mutation-ruby-3.3-v4.8-rails-7.2
+          cache-version: mutation-ruby-3.3-v4.8-rails-8.1
       - run: bundle exec rake quality:mutation
 
   package:

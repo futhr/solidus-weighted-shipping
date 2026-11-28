@@ -62,12 +62,12 @@ fork pull requests and release tags. RubyGems publication uses OIDC separately.
 
 | Ruby | Rails | Solidus |
 | --- | --- | --- |
-| 3.3 | 7.2 | 4.6 |
-| 3.4 | 7.2 | 4.6 |
-| 3.4 | 7.2 | 4.7 |
-| 3.4 | 8.0 | 4.7 |
-| 4.0 | 8.1 | 4.7 |
-| 4.0 | 8.1 | 4.8 |
+| 3.3 | 8.0.5.2+ | 4.6 |
+| 3.4 | 8.0.5.2+ | 4.6 |
+| 3.4 | 8.1.4.1+ | 4.7 |
+| 3.4 | 8.0.5.2+ | 4.7 |
+| 4.0 | 8.1.4.1+ | 4.7 |
+| 4.0 | 8.1.4.1+ | 4.8 |
 
 Each row resolves published gems within the requested minor versions and runs
 the suite without browser specs, followed by a dependency audit. The quality
@@ -78,14 +78,16 @@ The Rails 8.0 development bundle keeps `json` below 3 because its JSON encoder
 passes the removed `quirks_mode` option. Remove this bound when the Rails 8.0
 encoder supports the new JSON API. Other matrix rows resolve JSON normally.
 
-Ruby 3.2 and Rails 7.0 are no longer supported by this extension.
+The Rails 8.0 rows cover compatibility with its final security release.
+Rails 8.1 is the default for development and release checks. Rails 7.x and
+Ruby 3.2 are outside the matrix.
 See [Ruby maintenance branches](https://www.ruby-lang.org/en/downloads/branches/)
 and the [Rails maintenance policy](https://guides.rubyonrails.org/maintenance_policy.html).
 
 Use a separate checkout for each dependency resolution. For example:
 
 ```sh
-export SOLIDUS_VERSION=4.6 RAILS_VERSION=7.2
+export SOLIDUS_VERSION=4.6 RAILS_VERSION=8.0
 bundle install
 bin/sandbox
 bin/rake extension:specs SPEC_OPTS="--exclude-pattern spec/system/**/*_spec.rb"

@@ -37,7 +37,7 @@ Inspect the screenshots in `tmp/screenshots` when admin behavior changes.
 Use a separate checkout and keep the same version variables throughout:
 
 ```sh
-export SOLIDUS_VERSION=4.6 RAILS_VERSION=7.2
+export SOLIDUS_VERSION=4.6 RAILS_VERSION=8.0
 bundle install
 bin/sandbox
 bin/rake extension:specs SPEC_OPTS="--exclude-pattern spec/system/**/*_spec.rb"
