@@ -79,7 +79,7 @@ RSpec.describe "the packaged gem" do
 
     expect(dependencies).to eq(
       "bigdecimal" => ">= 3.1, < 5",
-      "solidus_core" => ">= 4.6.2, < 5",
+      "solidus_core" => ">= 4.6.6, < 5, != 4.7.0, != 4.7.1, != 4.7.2, != 4.7.3, != 4.8.0, != 4.8.1",
       "solidus_support" => ">= 0.12, < 1"
     )
   end
