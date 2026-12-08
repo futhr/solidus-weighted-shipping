@@ -59,6 +59,8 @@ Release candidate: `4.0.0.pre`.
 
 ### Fixed
 
+- Preserve preference conversion on Solidus versions that pass the preference
+  name to the calculator.
 - Reject malformed decimal preferences instead of allowing Solidus to convert
   them to zero or truncate rational values.
 - Refresh cached policies after in-place rate-table edits.
