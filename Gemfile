@@ -39,7 +39,7 @@ group :development, :test do
   gem "rspec-rails", ">= 5.0", "< 7.0"
   gem "rspec_junit_formatter", "~> 0.6"
   gem "selenium-webdriver", "~> 4.11"
-  gem "simplecov", "~> 0.22"
+  gem "simplecov", "~> 1.3"
   gem "simplecov-lcov", "~> 0.9"
   gem "standard", "~> 1.57"
 end
