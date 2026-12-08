@@ -36,7 +36,7 @@ group :development, :test do
   gem "mutant-rspec", "~> 0.17.0"
   gem "rantly", "~> 3.0"
   gem "rspec", "~> 3.13"
-  gem "rspec-rails", ">= 5.0", "< 7.0"
+  gem "rspec-rails", ">= 5.0", "< 9.0"
   gem "rspec_junit_formatter", "~> 0.6"
   gem "selenium-webdriver", "~> 4.11"
   gem "simplecov", "~> 0.22"
