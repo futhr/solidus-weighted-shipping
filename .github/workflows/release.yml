@@ -50,7 +50,7 @@ jobs:
           test "$GITHUB_REF_NAME" = "$expected_tag"
           ruby -Ilib -rsolidus_weighted_shipping/version -e 'abort "prerelease versions require a separate release decision" if Gem::Version.new(SolidusWeightedShipping::VERSION).prerelease?'
       - run: bundle exec bundle-audit check --update
-      - uses: rubygems/release-gem@7f9650160c1a4e7989fdc9855807bdbd421d8b6b # v1.4.1
+      - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
       - name: Record published artifact checksum
         run: sha256sum pkg/*.gem > pkg/SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
