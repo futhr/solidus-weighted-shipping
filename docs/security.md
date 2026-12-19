@@ -29,15 +29,16 @@ Runtime dependencies are `bigdecimal`, `solidus_core`, and `solidus_support`.
 Development tools live in the Gemfile. CI and the weekly security workflow
 run Bundler Audit against the current advisory database. GitHub dependency
 review runs on pull requests where the repository's plan supports that feature.
-There is no Dependabot configuration in this repository.
+Dependabot checks Bundler dependencies and GitHub Actions monthly.
 
 GitHub Actions are pinned to commit SHAs. RubyGems metadata restricts the push
 host to RubyGems.org and declares MFA required. The release workflow waits for
 compatibility, coverage, style, mutation, and packaging checks, then audits its
 own dependency resolution before requesting publication credentials.
 
-Browser tests use Puma 8.1.2 or later in the 8.x series. Bundler Audit checks
-the development bundle without advisory exclusions.
+The development bundle requires image_processing 2.0.3 or later in the 2.x
+series and Puma 8.1.2 or later in the 8.x series. Bundler Audit checks the
+bundle without advisory exclusions.
 
 ## Reporting
 

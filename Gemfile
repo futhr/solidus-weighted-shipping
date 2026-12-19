@@ -18,6 +18,7 @@ end
 gem "rails", "~> #{rails_minor}.0", ">= #{rails_minimum}"
 # Active Support 8.0 passes quirks_mode, which JSON 3 rejects.
 gem "json", "< 3" if rails_minor == "8.0"
+gem "image_processing", ">= 2.0.3", "< 3"
 gem "sqlite3", "~> 2.0"
 
 gem "csv" if Gem.ruby_version >= Gem::Version.new("3.4")
