@@ -5,7 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 4 * * 1"
+    # Fridays, so that the results are in for the weekend.
+    - cron: "17 4 * * 5"
 
 permissions:
   contents: read
