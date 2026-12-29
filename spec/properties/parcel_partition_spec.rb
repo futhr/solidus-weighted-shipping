@@ -9,10 +9,10 @@ RSpec.describe SolidusWeightedShipping::RateTable do
       price = 0
       tenths.step(1, -50) do |remaining|
         price += case remaining
-                 when 1..10 then 2
-                 when 11..30 then 4
-                 else 7
-                 end
+        when 1..10 then 2
+        when 11..30 then 4
+        else 7
+        end
       end
       expect(result.amount).to eq(price), "incorrect price at #{weight}"
       accounted = 5 * result.full_parcel_count + result.remainder_weight_in_store_units
