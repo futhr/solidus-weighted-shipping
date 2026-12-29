@@ -18,9 +18,10 @@ data, credentials, or secrets.
 
 ## Dependency auditing
 
-CI and the weekly security workflow update the Ruby advisory database and fail
-on vulnerable dependencies. Dependency updates are reviewed manually; this
-repository has no Dependabot configuration.
+CI and the weekly security workflow update the Ruby advisory database and
+report vulnerable dependencies as warnings. An advisory in a third-party gem
+does not fail CI. The release workflow still stops on one. Dependency updates
+are reviewed manually; this repository has no Dependabot configuration.
 
 The browser tests use Puma 8.1.2 or later in the 8.x series. Puma is a development
 and test dependency. Applications audit their own production bundles.

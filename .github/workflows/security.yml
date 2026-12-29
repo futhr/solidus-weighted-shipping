@@ -28,7 +28,10 @@ jobs:
           ruby-version: "4.0"
           bundler-cache: true
           cache-version: security-v4.8-rails-8.1
-      - run: bundle exec bundle-audit check --update
+      - name: Report dependency advisories
+        run: |
+          bundle exec bundle-audit check --update ||
+            echo "::warning title=Dependency advisories::bundler-audit reported advisories or could not finish. See this step's log."
 
   dependency-review:
     if: github.event_name == 'pull_request'

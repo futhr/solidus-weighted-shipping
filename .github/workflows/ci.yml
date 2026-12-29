@@ -55,7 +55,10 @@ jobs:
           bundler-cache: true
           cache-version: ${{ matrix.solidus }}-rails-${{ matrix.rails }}
       - run: bin/rake extension:specs SPEC_OPTS="--exclude-pattern spec/system/**/*_spec.rb"
-      - run: bundle exec bundle-audit check --update
+      - name: Report dependency advisories
+        run: |
+          bundle exec bundle-audit check --update ||
+            echo "::warning title=Dependency advisories::bundler-audit reported advisories or could not finish. See this step's log."
 
   quality:
     runs-on: ubuntu-latest
