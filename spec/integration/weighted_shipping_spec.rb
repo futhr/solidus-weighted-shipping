@@ -72,7 +72,20 @@ RSpec.describe "Solidus weighted shipping integration" do
   end
 
   it "rates through the current Solidus stock estimator" do
-    variant = create(:variant, weight: "10", width: "10", depth: "10", height: "10")
+    expect(estimated_rate("10").cost).to eq(decimal("15"))
+  end
+
+  {"0" => "4", "9.9" => "14", "10" => "14", "10.1" => "16"}.each do |weight, price|
+    it "charges #{price} through the stock estimator for a weight of #{weight}" do
+      calculator.preferred_rate_table = "1: 2\n3: 4\n5: 7"
+      calculator.preferred_default_item_weight = decimal("2")
+
+      expect(estimated_rate(weight).cost).to eq(decimal(price))
+    end
+  end
+
+  def estimated_rate(weight)
+    variant = create(:variant, weight:, width: "10", depth: "10", height: "10")
     shipping_method = create(:shipping_method, calculator:)
     order = create(
       :order_with_line_items,
@@ -93,8 +106,8 @@ RSpec.describe "Solidus weighted shipping integration" do
 
     expect(rates.map(&:shipping_method)).to include(shipping_method)
     weighted_rate = rates.find { |rate| rate.shipping_method == shipping_method }
-    expect(weighted_rate.cost).to eq(decimal("15"))
     expect(weighted_rate).to be_selected
+    weighted_rate
   end
 
   it "persists canonical preferences through a shipping method" do
